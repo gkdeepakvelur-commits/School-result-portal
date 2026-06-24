@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="upload.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Marks - School Result Portal</title>
+
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+.header{
+background:#0066cc;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:70%;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+<div class="upload-container">
+}
+
+h2{
+text-align:center;
+color:#0066cc;
+margin-bottom:20px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+label{
+display:block;
+margin-bottom:5px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0066cc;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#004a99;
+}
+
+#resultBox{
+margin-top:20px;
+padding:15px;
+border-radius:5px;
+display:none;
+}
+
+.success{
+background:#d4edda;
+color:#155724;
+}
+
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>School Result Portal</h1>
+</div>
+
+<div class="container">
+
+<h2>Upload Student Marks</h2>
+
+<form id="marksForm">
+
+<div class="form-group">
+<label>Student Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="form-group">
+<label>Roll Number</label>
+<input type="number" id="roll" required>
+</div>
+
+<div class="form-group">
+<label>Mathematics</label>
+<input type="number" id="math" min="0" max="100" required>
+</div>
+
+<div class="form-group">
+<label>Science</label>
+<input type="number" id="science" min="0" max="100" required>
+</div>
+
+<div class="form-group">
+<label>English</label>
+<input type="number" id="english" min="0" max="100" required>
+</div>
+
+<div class="form-group">
+<label>Computer</label>
+<input type="number" id="computer" min="0" max="100" required>
+</div>
+
+<div class="form-group">
+<label>Social Studies</label>
+<input type="number" id="social" min="0" max="100" required>
+</div>
+
+<button type="button" onclick="uploadMarks()">
+Upload Result
+</button>
+
+</form>
+
+<div id="resultBox"></div>
+
+</div>
+
+<script>
+
+function uploadMarks(){
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+
+let math=parseInt(document.getElementById("math").value);
+let science=parseInt(document.getElementById("science").value);
+let english=parseInt(document.getElementById("english").value);
+let computer=parseInt(document.getElementById("computer").value);
+let social=parseInt(document.getElementById("social").value);
+
+let total=math+science+english+computer+social;
+let percentage=(total/500)*100;
+
+let grade="";
+
+if(percentage>=90)
+grade="A+";
+else if(percentage>=80)
+grade="A";
+else if(percentage>=70)
+grade="B+";
+else if(percentage>=60)
+grade="B";
+else if(percentage>=40)
+grade="C";
+else
+grade="Fail";
+
+let result=document.getElementById("resultBox");
+
+result.style.display="block";
+result.className="success";
+
+result.innerHTML=`
+<h3>Marks Uploaded Successfully</h3>
+<hr>
+<p><b>Name:</b> ${name}</p>
+<p><b>Roll No:</b> ${roll}</p>
+<p><b>Total:</b> ${total}/500</p>
+<p><b>Percentage:</b> ${percentage.toFixed(2)}%</p>
+<p><b>Grade:</b> ${grade}</p>
+`;
+
+document.getElementById("marksForm").reset();
+
+}
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>

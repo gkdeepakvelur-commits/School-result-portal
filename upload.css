@@ -1,0 +1,112 @@
+/* ===== Upload Marks Page ===== */
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+/* Header */
+
+.header{
+    background:#0066cc;
+    color:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0px 2px 8px rgba(0,0,0,0.2);
+}
+
+.header h1{
+    margin:0;
+}
+
+/* Upload Form Container */
+
+.upload-container{
+    width:70%;
+    max-width:800px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+.upload-container h2{
+    text-align:center;
+    color:#0066cc;
+    margin-bottom:25px;
+}
+
+/* Form */
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#0066cc;
+    outline:none;
+}
+
+/* Button */
+
+.upload-btn{
+    width:100%;
+    background:#0066cc;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.upload-btn:hover{
+    background:#004d99;
+}
+
+/* Result Message */
+
+#resultBox{
+    margin-top:20px;
+    padding:15px;
+    border-radius:8px;
+    display:none;
+}
+
+.success{
+    background:#d4edda;
+    color:#155724;
+}
+
+.error{
+    background:#f8d7da;
+    color:#721c24;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.upload-container{
+    width:95%;
+    padding:20px;
+}
+
+}

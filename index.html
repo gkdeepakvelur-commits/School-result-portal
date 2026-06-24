@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Result Portal</title>
+    
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .result {
+            margin-top: 20px;
+            display: none;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+        .result p {
+            margin: 8px 0;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+    
+</head>
+<body>
+
+<div class="container">
+    <h1>School Result Portal</h1>
+
+    <input type="text" id="rollNo" placeholder="Enter Roll Number">
+    <button onclick="showResult()">View Result</button>
+
+    <div class="result" id="resultBox">
+        <h3>Student Result</h3>
+        <p><strong>Name:</strong> John Doe</p>
+        <p><strong>Roll No:</strong> 101</p>
+        <p><strong>Class:</strong> 10</p>
+        <p><strong>Percentage:</strong> 87%</p>
+        <p class="pass">Status: PASS</p>
+    </div>
+</div>
+
+<script>
+function showResult() {
+    let rollNo = document.getElementById("rollNo").value;
+
+    if (rollNo === "101") {
+        document.getElementById("resultBox").style.display = "block";
+    } else {
+        alert("Result not found!");
+        document.getElementById("resultBox").style.display = "none";
+    }
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
